@@ -1,0 +1,6 @@
+    company: '',
+    role: '',
+    location: '',
+    status: 'applied',
+    appliedOn: formatDate(new Date(), 'yyyy-MM-dd', 'en-US'),
+    notes: '',

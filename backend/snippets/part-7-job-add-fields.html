@@ -1,0 +1,41 @@
+    <label class="fieldset">
+      <span class="fieldset-legend">Location</span>
+      <input class="input w-full" data-testid="location-input" [formField]="jobForm.location" />
+    </label>
+
+    <label class="fieldset">
+      <span class="fieldset-legend">Status</span>
+      <select
+        class="select w-full capitalize"
+        data-testid="status-input"
+        [formField]="jobForm.status"
+      >
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="fieldset">
+      <span class="fieldset-legend">Applied on</span>
+      <input
+        type="date"
+        class="input w-full"
+        data-testid="applied-on-input"
+        [formField]="jobForm.appliedOn"
+      />
+      @if (jobForm.appliedOn().touched() && jobForm.appliedOn().invalid()) {
+        @for (error of jobForm.appliedOn().errors(); track error.kind) {
+          <span class="text-error" data-testid="field-error">{{ error.message }}</span>
+        }
+      }
+    </label>
+
+    <label class="fieldset">
+      <span class="fieldset-legend">Notes</span>
+      <textarea
+        class="textarea w-full"
+        data-testid="notes-input"
+        [formField]="jobForm.notes"
+      ></textarea>
+    </label>

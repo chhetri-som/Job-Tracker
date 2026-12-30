@@ -1,0 +1,5 @@
+.idea
+.angular
+.vscode
+node_modules
+public
